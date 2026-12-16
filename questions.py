@@ -10,10 +10,10 @@ literature_and_arts_questions = [["1. Who wrote Pride and Prejudice? ","jane aus
 sports_questions = [["1. What country hosted the 2016 Summer Olympic Games? ","brazil"],["2. What surface is traditionally used for the Wimbledon tennis championships? ","grass"], ["3. What is the length of one lap of a standard athletics track? ", "400 metres"],["4. What is the name of the annual golf tournament between the US and Europe? ", "ryder cup"], ["5. How many players a side are there in a football game? ","11"]]
 science_and_nature_questions = [["1. What is the chemical symbol for potassium? ","k"],["2. Which planet in our solar system has the most moons? ","saturn"], ["3. What is the name of the process by which plants convert sunlight into chemical energy? ", "photosynthesis"],["4. What is the largest organ in the human body? ", "skin"], ["5. What is the hardest naturally occurring substance on Earth? ","diamond"]]
 
-#asks the user the questions and returns the number answered correctly  
 def ask_questions(questions):
     correct = 0
     for question in range(len(questions)): 
+        #converts user answer to lowercase and strips surrounding spaces to standardise answers
         user_answer = input("\n" + questions[question][0]).lower().strip()
         correct += check_correct(user_answer, questions[question][1])
     return correct 

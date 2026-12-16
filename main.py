@@ -20,7 +20,8 @@ stop = False
 print("Welcome to the quiz!\n")
 sleep(1)
 
-#get theme 
+#get theme and ask corresponding questions 
+#continues until either the user chooses to stop or all 5 themes have been completed
 while not stop and len(themes_asked) < NUM_THEMES: 
     try:
         theme_num = int(input ("Please select a theme for your questions (1-5 or 0 to end the quiz) \n1. History \n2. Geography \n3. Literature and Arts \n4. Sports \n5. Science and Nature \np.s each theme can only be chosen once, good luck!"))
@@ -32,7 +33,8 @@ while not stop and len(themes_asked) < NUM_THEMES:
             sleep(1)
 
         else:
-            theme = THEMES_DICT.get(theme_num) #gets the name of the theme corresponding to the number entered by the user
+            theme = THEMES_DICT.get(theme_num) 
+            #prevents theme being chosen more than once
             if theme not in themes_asked: 
                 themes_asked.append(theme)
                 if theme == "History":
