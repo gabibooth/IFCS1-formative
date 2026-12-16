@@ -28,7 +28,8 @@ while not stop and len(themes_asked) < NUM_THEMES:
             stop = True 
 
         elif theme_num  < 0 or theme_num > 5: 
-            print ("Please make sure you enter an integer in range ")
+            print ("\nPlease make sure you enter an integer in range ")
+            sleep(1)
 
         else:
             theme = THEMES_DICT.get(theme_num) #gets the name of the theme that correlates to the number the user inputted 
@@ -48,12 +49,14 @@ while not stop and len(themes_asked) < NUM_THEMES:
                 print(f"\nYou got {correct} out of 5 in the {theme} questions\n") 
                 sleep(2) #gives user time to read their score 
             else:
-                print("please select a theme you haven't completed yet")
+                print("\nPlease select a theme you haven't completed yet")
+                sleep(1)
             
     
     except: 
-        print ("Please make sure you enter an integer")
+        print ("\nPlease make sure you enter an integer")
+        sleep(1)
 
 #ending message containing their score 
-print ("Thanks for playing the quiz")
+print ("\nThanks for playing the quiz")
 overview()
