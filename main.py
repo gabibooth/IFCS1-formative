@@ -17,7 +17,7 @@ stop = False
 
 
 #welcome
-print("Welcome to the quiz!!\n")
+print("Welcome to the quiz!\n")
 sleep(1)
 
 #get theme 
@@ -28,18 +28,18 @@ while not stop and len(themes_asked) < NUM_THEMES:
             stop = True 
 
         elif theme_num  < 0 or theme_num > 5: 
-            print ("\nPlease make sure you enter an integer in range ")
+            print ("\nPlease enter a number between 0 and 5.")
             sleep(1)
 
         else:
-            theme = THEMES_DICT.get(theme_num) #gets the name of the theme that correlates to the number the user inputted 
+            theme = THEMES_DICT.get(theme_num) #gets the name of the theme corresponding to the number entered by the user
             if theme not in themes_asked: 
                 themes_asked.append(theme)
                 if theme == "History":
                     correct = ask_questions(history_questions)
                 elif theme == "Geography":
                     correct = ask_questions(geography_questions)
-                elif theme == "Literatue and Arts":
+                elif theme == "Literature and Arts":
                     correct = ask_questions(literature_and_arts_questions) 
                 elif theme == "Sports":
                     correct = ask_questions(sports_questions)
@@ -47,16 +47,16 @@ while not stop and len(themes_asked) < NUM_THEMES:
                     correct = ask_questions(science_and_nature_questions)
 
                 print(f"\nYou got {correct} out of 5 in the {theme} questions\n") 
-                sleep(2) #gives user time to read their score 
+                sleep(2) #gives the user time to read their score 
             else:
-                print("\nPlease select a theme you haven't completed yet")
+                print("\nPlease select a theme you haven't completed yet.")
                 sleep(1)
             
     
-    except: 
+    except ValueError: 
         print ("\nPlease make sure you enter an integer")
         sleep(1)
 
 #ending message containing their score 
-print ("\nThanks for playing the quiz")
+print ("\nThanks for playing the quiz!")
 overview()
